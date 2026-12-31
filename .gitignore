@@ -1,0 +1,33 @@
+# Generated renders and exports
+exports/
+renders/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.aiff
+*.flac
+*.exr
+*.dpx
+
+# Local toolchains and caches
+.vendor/
+.toolchain/
+.cache/
+.tmp/
+temp/
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
