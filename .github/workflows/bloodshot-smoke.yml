@@ -1,0 +1,55 @@
+name: Bloodshot toolchain smoke test
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - campaign/hanouty-hero-film
+    paths:
+      - ".github/workflows/bloodshot-smoke.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-upstream-starter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out HANOUTY Ads Studio
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang lld cmake ninja-build pkg-config curl git unzip \
+            ffmpeg libavcodec-dev libavformat-dev libavutil-dev \
+            libavfilter-dev libswscale-dev libswresample-dev \
+            libvulkan-dev glslc mesa-vulkan-drivers \
+            libwayland-dev libxcb1-dev libxkbcommon-dev \
+            libfontconfig1-dev libharfbuzz-dev libfreetype-dev \
+            libfribidi-dev libicu-dev libglu1-mesa-dev \
+            libcairo2-dev libpng-dev zlib1g-dev \
+            fonts-noto-core fonts-dejavu-core fonts-liberation
+
+      - name: Check out pinned Bloodshot source
+        uses: actions/checkout@v4
+        with:
+          repository: anomalyco/bloodshot
+          ref: v0.1.1
+          path: bloodshot
+
+      - name: Install pinned Blood toolchain and packages
+        working-directory: bloodshot
+        run: ./scripts/bloodshot setup --no-oidn
+
+      - name: Verify upstream Copper Relay starter
+        working-directory: bloodshot
+        run: ./scripts/bloodshot verify copper_relay
+
+      - name: Record Bloodshot version
+        working-directory: bloodshot
+        run: |
+          git describe --tags --always
+          ./scripts/bloodshot --help
