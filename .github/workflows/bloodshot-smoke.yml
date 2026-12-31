@@ -42,7 +42,7 @@ jobs:
 
       - name: Install pinned Blood toolchain and packages
         working-directory: bloodshot
-        run: ./scripts/bloodshot setup --no-oidn
+        run: ./scripts/bloodshot setup
 
       - name: Verify upstream Copper Relay starter
         working-directory: bloodshot
