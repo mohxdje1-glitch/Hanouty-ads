@@ -23,15 +23,28 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            clang lld cmake ninja-build pkg-config curl git unzip \
+            clang lld cmake ninja-build pkg-config curl git unzip rsync util-linux \
             ffmpeg libavcodec-dev libavformat-dev libavutil-dev \
             libavfilter-dev libswscale-dev libswresample-dev \
             libvulkan-dev glslc mesa-vulkan-drivers \
             libwayland-dev libxcb1-dev libxkbcommon-dev \
             libfontconfig1-dev libharfbuzz-dev libfreetype-dev \
             libfribidi-dev libicu-dev libglu1-mesa-dev \
-            libcairo2-dev libpng-dev zlib1g-dev \
+            libcairo2-dev libpng-dev libexif-dev zlib1g-dev \
             fonts-noto-core fonts-dejavu-core fonts-liberation
+
+      - name: Install pinned wgpu-native
+        run: |
+          mkdir -p "$HOME/.local/opt/wgpu-29"
+          curl -fsSL https://github.com/gfx-rs/wgpu-native/releases/download/v29.0.1.1/wgpu-linux-x86_64-release.zip -o /tmp/wgpu-native.zip
+          unzip -q /tmp/wgpu-native.zip -d "$HOME/.local/opt/wgpu-29"
+          find "$HOME/.local/opt/wgpu-29" -maxdepth 3 -type f | head -40
+          test -f "$HOME/.local/opt/wgpu-29/include/webgpu/webgpu.h" -o -f "$HOME/.local/opt/wgpu-29/webgpu/webgpu.h" -o -f "$HOME/.local/opt/wgpu-29/webgpu.h"
+
+      - name: Configure wgpu-native environment
+        run: |
+          echo "WGPU_HOME=$HOME/.local/opt/wgpu-29" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$HOME/.local/opt/wgpu-29/lib:$HOME/.local/opt/wgpu-29/lib64:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
 
       - name: Check out pinned Bloodshot source
         uses: actions/checkout@v4
