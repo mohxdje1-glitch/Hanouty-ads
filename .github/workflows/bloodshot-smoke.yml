@@ -23,6 +23,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y software-properties-common wget gnupg
+          # Bloodshot requires FFmpeg 8.1+; Ubuntu 24.04's archive is older.
+          sudo add-apt-repository -y ppa:ubuntuhandbook1/ffmpeg8
           wget -qO- https://apt.llvm.org/llvm.sh | sudo bash -s -- 20
           sudo apt-get update
           sudo apt-get install -y \
@@ -35,6 +37,12 @@ jobs:
             libfribidi-dev libicu-dev libglu1-mesa-dev \
             libcairo2-dev libpng-dev libexif-dev zlib1g-dev \
             fonts-noto-core fonts-dejavu-core fonts-liberation
+
+      - name: Confirm FFmpeg 8.1+ headers
+        run: |
+          ffmpeg -version | head -1
+          pkg-config --modversion libavcodec libavutil libavformat
+          test "$(pkg-config --modversion libavcodec | cut -d. -f1)" -ge 62
 
       - name: Configure C23-capable Clang
         run: |
