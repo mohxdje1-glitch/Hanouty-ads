@@ -29,7 +29,7 @@ impl bloodshot.Painter for Hook {
   let root_st = v.style(ui.Style { bg: .Some(BG) })
   v.stack("root", ui.Box { style: root_st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
    stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.apple_dark())
-   panel(mut v,"ambient",ui.Rect.new(80.0+drift*180.0,170.0,900.0,900.0),450.0,bloodshot.mix_color(BG,DEEP,0.8))
+   panel(mut v,"ambient",ui.Rect.new(80.0,170.0,900.0,900.0),450.0,bloodshot.mix_color(BG,DEEP,0.8))
    panel(mut v,"ambient2",ui.Rect.new(0.0,1120.0-drift*200.0,1080.0,650.0),280.0,bloodshot.mix_color(BG,DEEP,0.55))
    panel(mut v,"topline",ui.Rect.new(70.0,120.0,940.0,3.0),1.5,bloodshot.mix_color(BG,GREEN,0.6))
    // Hook: paper-like noise bars collapse under the headline.
@@ -84,7 +84,7 @@ impl bloodshot.Painter for Hook {
    txt(mut v,mut stage,"cta1","طوّر تجارتك",150.0,570.0,88.0,WHITE)
    txt(mut v,mut stage,"cta2","مع حانوتي",210.0,690.0,84.0,MINT)
    panel(mut v,"wa_button",ui.Rect.new(145.0,830.0,790.0,150.0),75.0,bloodshot.mix_color(BG,GREEN,z))
-   txt(mut v,mut stage,"wa_label","اطلبه الآن عبر واتساب",205.0,920.0,43.0,bloodshot.mix_color(BG,BG,z))
+   txt(mut v,mut stage,"wa_label","اطلبه الآن عبر واتساب",205.0,920.0,43.0,BG)
    txt(mut v,mut stage,"wa_number","0656531795",260.0,1100.0,72.0,WHITE)
    txt(mut v,mut stage,"final_brand","HANOUTY",290.0,1250.0,67.0,MINT)
    txt(mut v,mut stage,"final_slogan","محلك. بين يديك",320.0,1330.0,36.0,WHITE)
