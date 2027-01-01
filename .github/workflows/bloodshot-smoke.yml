@@ -43,8 +43,21 @@ jobs:
 
       - name: Configure wgpu-native environment
         run: |
-          echo "WGPU_HOME=$HOME/.local/opt/wgpu-29" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=$HOME/.local/opt/wgpu-29/lib:$HOME/.local/opt/wgpu-29/lib64:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          WGPU="$HOME/.local/opt/wgpu-29"
+          # Blood's Linux launcher derives CPATH from WGPU_HOME, but the
+          # compiler's native C link can run in a sanitized environment.
+          # Install the header and libraries in standard system search paths too.
+          sudo mkdir -p /usr/local/include /usr/local/lib
+          sudo ln -sfn "$WGPU/include/webgpu" /usr/local/include/webgpu
+          sudo ln -sfn "$WGPU/lib/libwgpu_native.so" /usr/local/lib/libwgpu_native.so
+          sudo ln -sfn "$WGPU/lib/libwgpu_native.a" /usr/local/lib/libwgpu_native.a
+          echo "WGPU_HOME=$WGPU" >> "$GITHUB_ENV"
+          echo "CPATH=$WGPU/include:${CPATH:-}" >> "$GITHUB_ENV"
+          echo "C_INCLUDE_PATH=$WGPU/include:${C_INCLUDE_PATH:-}" >> "$GITHUB_ENV"
+          echo "LIBRARY_PATH=$WGPU/lib:${LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=$WGPU/lib:$WGPU/lib64:${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"
+          test -f /usr/local/include/webgpu/webgpu.h
+          clang -E -x c - <<< '#include <webgpu/webgpu.h>' >/dev/null
 
       - name: Check out pinned Bloodshot source
         uses: actions/checkout@v4
