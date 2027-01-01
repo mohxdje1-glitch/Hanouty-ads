@@ -1,0 +1,88 @@
+/// HANOUTY hero film opening: a silent, vertical cinematic hook built from light, paper and a shop counter.
+namespace bloodshot.hanouty_hook
+
+priv const BG: ui.Color = ui.Color.srgb(4u8, 8u8, 7u8, 1.0)
+priv const GREEN: ui.Color = ui.Color.srgb(0u8, 190u8, 150u8, 1.0)
+priv const GREEN_DIM: ui.Color = ui.Color.srgb(0u8, 65u8, 54u8, 1.0)
+priv const PAPER: ui.Color = ui.Color.srgb(235u8, 239u8, 229u8, 1.0)
+priv const SHADOW: ui.Color = ui.Color.srgb(13u8, 20u8, 18u8, 1.0)
+
+priv fn panel(mut v: ui.View<bloodshot.PreviewMsg>, key: str, rect: ui.Rect, radius: f32, fill: ui.Color) {
+    let _ = bloodshot.draw_panel_spec(mut v, key, rect, bloodshot.PanelSpec { radius, fill })
+}
+
+@derive(Copy)
+pub struct Hook {}
+
+impl bloodshot.Painter for Hook {
+    fn draw(h: Hook, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+        let t = sample.t_ns
+        let reveal = bloodshot.ramp(t, bloodshot.ms(250), bloodshot.ms(1700))
+        let sweep = bloodshot.ramp(t, bloodshot.ms(450), bloodshot.ms(2900))
+        let pulse = bloodshot.flash(t, bloodshot.ms(300), bloodshot.ms(2600))
+        let root_st = v.style(ui.Style { bg: .Some(BG) })
+        v.stack("root", ui.Box { style: root_st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.apple_dark())
+
+            // Deep, restrained emerald atmosphere.
+            panel(mut v, "ambient_core", ui.Rect.new(250.0, 420.0, 580.0, 980.0), 290.0,
+                bloodshot.mix_color(BG, GREEN_DIM, reveal * 0.65))
+            panel(mut v, "ambient_glow", ui.Rect.new(370.0, 620.0, 340.0, 720.0), 170.0,
+                bloodshot.mix_color(BG, GREEN_DIM, pulse * 0.45))
+
+            // A premium receipt roll, suspended in the darkness.
+            let paper_y = 500.0 + (1.0 - reveal) * 210.0
+            panel(mut v, "receipt_shadow", ui.Rect.new(190.0, paper_y + 20.0, 700.0, 850.0), 28.0, SHADOW)
+            panel(mut v, "receipt", ui.Rect.new(180.0, paper_y, 700.0, 850.0), 24.0,
+                bloodshot.mix_color(BG, PAPER, reveal * 0.96))
+            panel(mut v, "receipt_rule_1", ui.Rect.new(250.0, paper_y + 170.0, 580.0, 3.0), 1.5,
+                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
+            panel(mut v, "receipt_rule_2", ui.Rect.new(250.0, paper_y + 250.0, 420.0, 3.0), 1.5,
+                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
+            panel(mut v, "receipt_rule_3", ui.Rect.new(250.0, paper_y + 330.0, 500.0, 3.0), 1.5,
+                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
+
+            // Emerald scanner line travels across the receipt; no readable figures or fake UI.
+            let scan_y = paper_y + 120.0 + sweep * 590.0
+            panel(mut v, "scan_halo", ui.Rect.new(205.0, scan_y - 13.0, 650.0, 26.0), 13.0,
+                bloodshot.mix_color(BG, GREEN_DIM, pulse * 0.9))
+            panel(mut v, "scan_line", ui.Rect.new(205.0, scan_y - 2.0, 650.0, 4.0), 2.0,
+                bloodshot.mix_color(GREEN_DIM, GREEN, sweep))
+
+            // Shop counter enters as a grounded silhouette.
+            panel(mut v, "counter_edge", ui.Rect.new(0.0, 1460.0, 1080.0, 8.0), 4.0, GREEN_DIM)
+            panel(mut v, "counter", ui.Rect.new(0.0, 1468.0, 1080.0, 452.0), 0.0, SHADOW)
+            panel(mut v, "counter_glint", ui.Rect.new(0.0, 1460.0, 1080.0, 2.0), 1.0,
+                bloodshot.mix_color(GREEN_DIM, GREEN, pulse * 0.75))
+        }
+    }
+}
+
+pub fn hanouty_hook_scene() -> bloodshot.Scene<Hook> fails { bloodshot.Error } {
+    let seq = bloodshot.Seq.new()
+    let _ = seq.beat("Receipt reveal")
+    seq.seek(bloodshot.ms(5000))
+    let _ = seq.beat("Hold")
+    bloodshot.Scene<Hook> {
+        title: "HANOUTY — Silent Hook"
+        duration_ns: bloodshot.ms(5000)
+        tl: seq.compile_timeline()?
+        spec: bloodshot.CanvasSpec {
+            width_px: bloodshot.EvenPx(1080u32)
+            height_px: bloodshot.EvenPx(1920u32)
+            scale: bloodshot.BackingScale.OneX
+            ..bloodshot.CanvasSpec.hd1080p60()
+        }
+        rig: Hook {}
+        auto_glide: false
+        audio: []
+    }
+}
+
+pub fn main() -> u8 {
+    provide { bloodshot.FilmHost } {
+        try { bloodshot.run_cli(hanouty_hook_scene()?) } catch {
+            e => { std.sys.Stdio.eprintln("HANOUTY Hook: ${e.detail}"); 1u8 }
+        }
+    }
+}
