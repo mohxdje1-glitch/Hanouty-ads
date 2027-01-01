@@ -37,26 +37,26 @@ impl bloodshot.Painter for Hook {
    for i in 0..7 {
     panel(mut v,"chaos_$i",ui.Rect.new(80.0+i.to_f32()*20.0,440.0+i.to_f32()*88.0,260.0+i.to_f32()*70.0,5.0),2.5,bloodshot.mix_color(BG,MUTED,chaos*0.7))
    }
-   txt(mut v,mut stage,"hook1","يا مول الحانوت…",88.0,510.0,43.0,bloodshot.mix_color(BG,MINT,a))
-   txt(mut v,mut stage,"hook2","مازال تحسب",82.0,700.0,94.0,bloodshot.mix_color(BG,WHITE,a))
-   txt(mut v,mut stage,"hook3","كلش بالورقة؟",82.0,825.0,91.0,bloodshot.mix_color(BG,GREEN,a))
+   txt(mut v,mut stage,"hook1","يا مول الحانوت…",88.0,510.0,43.0,MINT)
+   txt(mut v,mut stage,"hook2","مازال تحسب",82.0,700.0,94.0,WHITE)
+   txt(mut v,mut stage,"hook3","كلش بالورقة؟",82.0,825.0,91.0,GREEN)
    panel(mut v,"slash",ui.Rect.new(82.0,890.0,720.0,8.0),4.0,bloodshot.mix_color(BG,MINT,a))
    // Transformation.
    panel(mut v,"transform",ui.Rect.new(80.0,1030.0-b*90.0,920.0,390.0),38.0,bloodshot.mix_color(BG,PANEL,b))
-   txt(mut v,mut stage,"t1","خلي الحسابات",130.0,1190.0,65.0,bloodshot.mix_color(BG,WHITE,b))
-   txt(mut v,mut stage,"t2","على حانوتي",130.0,1300.0,83.0,bloodshot.mix_color(BG,MINT,b))
+   txt(mut v,mut stage,"t1","خلي الحسابات",130.0,1190.0,65.0,WHITE)
+   txt(mut v,mut stage,"t2","على حانوتي",130.0,1300.0,83.0,MINT)
    panel(mut v,"tline",ui.Rect.new(130.0,1360.0,810.0,5.0),2.0,bloodshot.mix_color(BG,GREEN,b))
    // Products: a row of premium product tiles.
-   txt(mut v,mut stage,"products_title","منتجاتك… منظمة",85.0,390.0,69.0,bloodshot.mix_color(BG,WHITE,c))
+   txt(mut v,mut stage,"products_title","منتجاتك… منظمة",85.0,390.0,69.0,WHITE)
    for i in 0..5 {
-    let x = 65.0+i.to_f32()*190.0
-    panel(mut v,"tile_$i",ui.Rect.new(x,550.0+(1.0-c)*120.0,160.0,250.0),24.0,bloodshot.mix_color(BG,PANEL,c))
-    panel(mut v,"tile_icon_$i",ui.Rect.new(x+34.0,590.0+(1.0-c)*120.0,92.0,92.0),26.0,bloodshot.mix_color(BG,DEEP,c))
-    panel(mut v,"tile_label_$i",ui.Rect.new(x+23.0,720.0+(1.0-c)*120.0,114.0,7.0),3.0,bloodshot.mix_color(BG,MINT,c))
+    let x = 70.0+i.to_f32()*165.0
+    panel(mut v,"tile_$i",ui.Rect.new(x,550.0+(1.0-c)*120.0,140.0,250.0),24.0,bloodshot.mix_color(BG,PANEL,c))
+    panel(mut v,"tile_icon_$i",ui.Rect.new(x+24.0,590.0+(1.0-c)*120.0,92.0,92.0),26.0,bloodshot.mix_color(BG,DEEP,c))
+    panel(mut v,"tile_label_$i",ui.Rect.new(x+13.0,720.0+(1.0-c)*120.0,114.0,7.0),3.0,bloodshot.mix_color(BG,MINT,c))
    }
-   txt(mut v,mut stage,"products_sub","سجل — ابحث — بيع",115.0,910.0,43.0,bloodshot.mix_color(BG,GREEN,c))
+   txt(mut v,mut stage,"products_sub","سجل — ابحث — بيع",115.0,910.0,43.0,GREEN)
    // Cart and checkout.
-   txt(mut v,mut stage,"cart_title","البيع أسهل",90.0,430.0,86.0,bloodshot.mix_color(BG,WHITE,d))
+   txt(mut v,mut stage,"cart_title","البيع أسهل",90.0,430.0,86.0,WHITE)
    panel(mut v,"cart_shell",ui.Rect.new(100.0,550.0,880.0,570.0),42.0,bloodshot.mix_color(BG,PANEL,d))
    for i in 0..4 {
     let yy=640.0+i.to_f32()*88.0
@@ -64,30 +64,30 @@ impl bloodshot.Painter for Hook {
     panel(mut v,"cart_dot_$i",ui.Rect.new(170.0,yy-22.0,42.0,42.0),21.0,bloodshot.mix_color(BG,GREEN,d))
     panel(mut v,"cart_price_$i",ui.Rect.new(700.0,yy-13.0,180.0,10.0),5.0,bloodshot.mix_color(BG,MINT,d))
    }
-   txt(mut v,mut stage,"cart_sub","سلة ومبيعات في ثواني",125.0,1240.0,48.0,bloodshot.mix_color(BG,MINT,d))
+   txt(mut v,mut stage,"cart_sub","سلة ومبيعات في ثواني",125.0,1240.0,48.0,MINT)
    // Stock dashboard.
-   txt(mut v,mut stage,"stock_title","كل شيء تحت السيطرة",75.0,420.0,68.0,bloodshot.mix_color(BG,WHITE,e))
+   txt(mut v,mut stage,"stock_title","كل شيء تحت السيطرة",75.0,420.0,68.0,WHITE)
    for i in 0..5 {
     let yy=590.0+i.to_f32()*112.0
     panel(mut v,"stock_track_$i",ui.Rect.new(120.0,yy,840.0,20.0),10.0,bloodshot.mix_color(BG,PANEL,e))
     panel(mut v,"stock_fill_$i",ui.Rect.new(120.0,yy,250.0+i.to_f32()*108.0,20.0),10.0,bloodshot.mix_color(BG,GREEN,e))
    }
-   txt(mut v,mut stage,"stock_sub","المخزون والمعاملات… واضحين",88.0,1270.0,42.0,bloodshot.mix_color(BG,MINT,e))
+   txt(mut v,mut stage,"stock_sub","المخزون والمعاملات… واضحين",88.0,1270.0,42.0,MINT)
    // H monogram reveal.
    panel(mut v,"H_left",ui.Rect.new(300.0,450.0,74.0,500.0),18.0,bloodshot.mix_color(BG,GREEN,f))
    panel(mut v,"H_right",ui.Rect.new(700.0,450.0,74.0,500.0),18.0,bloodshot.mix_color(BG,MINT,f))
    panel(mut v,"H_cross",ui.Rect.new(360.0,650.0,350.0,72.0),18.0,bloodshot.mix_color(BG,WHITE,f))
-   txt(mut v,mut stage,"brand","HANOUTY",170.0,1120.0,106.0,bloodshot.mix_color(BG,WHITE,f))
-   txt(mut v,mut stage,"slogan","محلك. بين يديك",245.0,1230.0,54.0,bloodshot.mix_color(BG,MINT,f))
+   txt(mut v,mut stage,"brand","HANOUTY",170.0,1120.0,106.0,WHITE)
+   txt(mut v,mut stage,"slogan","محلك. بين يديك",245.0,1230.0,54.0,MINT)
    // CTA.
    panel(mut v,"cta_card",ui.Rect.new(70.0,390.0,940.0,980.0),48.0,bloodshot.mix_color(BG,PANEL,z))
-   txt(mut v,mut stage,"cta1","طوّر تجارتك",150.0,570.0,88.0,bloodshot.mix_color(BG,WHITE,z))
-   txt(mut v,mut stage,"cta2","مع حانوتي",210.0,690.0,84.0,bloodshot.mix_color(BG,MINT,z))
+   txt(mut v,mut stage,"cta1","طوّر تجارتك",150.0,570.0,88.0,WHITE)
+   txt(mut v,mut stage,"cta2","مع حانوتي",210.0,690.0,84.0,MINT)
    panel(mut v,"wa_button",ui.Rect.new(145.0,830.0,790.0,150.0),75.0,bloodshot.mix_color(BG,GREEN,z))
    txt(mut v,mut stage,"wa_label","اطلبه الآن عبر واتساب",205.0,920.0,43.0,bloodshot.mix_color(BG,BG,z))
-   txt(mut v,mut stage,"wa_number","0656531795",260.0,1100.0,72.0,bloodshot.mix_color(BG,WHITE,z))
-   txt(mut v,mut stage,"final_brand","HANOUTY",290.0,1250.0,67.0,bloodshot.mix_color(BG,MINT,z))
-   txt(mut v,mut stage,"final_slogan","محلك. بين يديك",320.0,1330.0,36.0,bloodshot.mix_color(BG,WHITE,z))
+   txt(mut v,mut stage,"wa_number","0656531795",260.0,1100.0,72.0,WHITE)
+   txt(mut v,mut stage,"final_brand","HANOUTY",290.0,1250.0,67.0,MINT)
+   txt(mut v,mut stage,"final_slogan","محلك. بين يديك",320.0,1330.0,36.0,WHITE)
    panel(mut v,"footer",ui.Rect.new(110.0,1510.0,860.0,4.0),2.0,bloodshot.mix_color(BG,GREEN,z))
   }
  }
