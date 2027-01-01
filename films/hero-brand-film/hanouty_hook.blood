@@ -35,7 +35,7 @@ impl bloodshot.Painter for Hook {
    // Hook: paper-like noise bars collapse under the headline.
    let chaos = 1.0-bloodshot.ramp(t,bloodshot.ms(1700),bloodshot.ms(1000))
    for i in 0..7 {
-    panel(mut v,"chaos_$i,ui.Rect.new(80.0+i.to_f32()*20.0,440.0+i.to_f32()*88.0,260.0+i.to_f32()*70.0,5.0),2.5,bloodshot.mix_color(BG,MUTED,chaos*0.7))
+    panel(mut v,"chaos_$i",ui.Rect.new(80.0+i.to_f32()*20.0,440.0+i.to_f32()*88.0,260.0+i.to_f32()*70.0,5.0),2.5,bloodshot.mix_color(BG,MUTED,chaos*0.7))
    }
    txt(mut v,mut stage,"hook1","يا مول الحانوت…",88.0,510.0,43.0,bloodshot.mix_color(BG,MINT,a))
    txt(mut v,mut stage,"hook2","مازال تحسب",82.0,700.0,94.0,bloodshot.mix_color(BG,WHITE,a))
@@ -50,9 +50,9 @@ impl bloodshot.Painter for Hook {
    txt(mut v,mut stage,"products_title","منتجاتك… منظمة",85.0,390.0,69.0,bloodshot.mix_color(BG,WHITE,c))
    for i in 0..5 {
     let x = 65.0+i.to_f32()*190.0
-    panel(mut v,"tile_$i,ui.Rect.new(x,550.0+(1.0-c)*120.0,160.0,250.0),24.0,bloodshot.mix_color(BG,PANEL,c))
-    panel(mut v,"tile_icon_$i,ui.Rect.new(x+34.0,590.0+(1.0-c)*120.0,92.0,92.0),26.0,bloodshot.mix_color(BG,DEEP,c))
-    panel(mut v,"tile_label_$i,ui.Rect.new(x+23.0,720.0+(1.0-c)*120.0,114.0,7.0),3.0,bloodshot.mix_color(BG,MINT,c))
+    panel(mut v,"tile_$i",ui.Rect.new(x,550.0+(1.0-c)*120.0,160.0,250.0),24.0,bloodshot.mix_color(BG,PANEL,c))
+    panel(mut v,"tile_icon_$i",ui.Rect.new(x+34.0,590.0+(1.0-c)*120.0,92.0,92.0),26.0,bloodshot.mix_color(BG,DEEP,c))
+    panel(mut v,"tile_label_$i",ui.Rect.new(x+23.0,720.0+(1.0-c)*120.0,114.0,7.0),3.0,bloodshot.mix_color(BG,MINT,c))
    }
    txt(mut v,mut stage,"products_sub","سجل — ابحث — بيع",115.0,910.0,43.0,bloodshot.mix_color(BG,GREEN,c))
    // Cart and checkout.
@@ -60,17 +60,17 @@ impl bloodshot.Painter for Hook {
    panel(mut v,"cart_shell",ui.Rect.new(100.0,550.0,880.0,570.0),42.0,bloodshot.mix_color(BG,PANEL,d))
    for i in 0..4 {
     let yy=640.0+i.to_f32()*88.0
-    panel(mut v,"cart_row_$i,ui.Rect.new(160.0,yy,760.0,4.0),2.0,bloodshot.mix_color(BG,MUTED,d))
-    panel(mut v,"cart_dot_$i,ui.Rect.new(170.0,yy-22.0,42.0,42.0),21.0,bloodshot.mix_color(BG,GREEN,d))
-    panel(mut v,"cart_price_$i,ui.Rect.new(700.0,yy-13.0,180.0,10.0),5.0,bloodshot.mix_color(BG,MINT,d))
+    panel(mut v,"cart_row_$i",ui.Rect.new(160.0,yy,760.0,4.0),2.0,bloodshot.mix_color(BG,MUTED,d))
+    panel(mut v,"cart_dot_$i",ui.Rect.new(170.0,yy-22.0,42.0,42.0),21.0,bloodshot.mix_color(BG,GREEN,d))
+    panel(mut v,"cart_price_$i",ui.Rect.new(700.0,yy-13.0,180.0,10.0),5.0,bloodshot.mix_color(BG,MINT,d))
    }
    txt(mut v,mut stage,"cart_sub","سلة ومبيعات في ثواني",125.0,1240.0,48.0,bloodshot.mix_color(BG,MINT,d))
    // Stock dashboard.
    txt(mut v,mut stage,"stock_title","كل شيء تحت السيطرة",75.0,420.0,68.0,bloodshot.mix_color(BG,WHITE,e))
    for i in 0..5 {
     let yy=590.0+i.to_f32()*112.0
-    panel(mut v,"stock_track_$i,ui.Rect.new(120.0,yy,840.0,20.0),10.0,bloodshot.mix_color(BG,PANEL,e))
-    panel(mut v,"stock_fill_$i,ui.Rect.new(120.0,yy,250.0+i.to_f32()*108.0,20.0),10.0,bloodshot.mix_color(BG,GREEN,e))
+    panel(mut v,"stock_track_$i",ui.Rect.new(120.0,yy,840.0,20.0),10.0,bloodshot.mix_color(BG,PANEL,e))
+    panel(mut v,"stock_fill_$i",ui.Rect.new(120.0,yy,250.0+i.to_f32()*108.0,20.0),10.0,bloodshot.mix_color(BG,GREEN,e))
    }
    txt(mut v,mut stage,"stock_sub","المخزون والمعاملات… واضحين",88.0,1270.0,42.0,bloodshot.mix_color(BG,MINT,e))
    // H monogram reveal.
