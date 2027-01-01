@@ -101,3 +101,21 @@ jobs:
         run: |
           git describe --tags --always
           ./scripts/bloodshot --help
+
+      - name: Render HANOUTY silent vertical hook
+        working-directory: bloodshot
+        run: |
+          mkdir -p ../target/hanouty
+          ./scripts/bloodshot render hanouty_hook ../target/hanouty/hanouty-hook-vertical.mp4 --size 1080x1920 --scale 1
+
+      - name: Validate rendered hook
+        run: |
+          test -s target/hanouty/hanouty-hook-vertical.mp4
+          ffprobe -v error -select_streams v:0 -show_entries stream=width,height -of csv=s=x:p=0 target/hanouty/hanouty-hook-vertical.mp4 | grep -Fx '1080x1920'
+
+      - name: Upload rendered hook preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanouty-hook-vertical-preview
+          path: target/hanouty/hanouty-hook-vertical.mp4
+          if-no-files-found: error
