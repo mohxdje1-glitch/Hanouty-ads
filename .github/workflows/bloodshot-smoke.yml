@@ -22,8 +22,11 @@ jobs:
       - name: Install Linux build dependencies
         run: |
           sudo apt-get update
+          sudo apt-get install -y software-properties-common wget gnupg
+          wget -qO- https://apt.llvm.org/llvm.sh | sudo bash -s -- 20
+          sudo apt-get update
           sudo apt-get install -y \
-            clang lld cmake ninja-build pkg-config curl git unzip rsync util-linux \
+            clang-20 lld-20 llvm-20 cmake ninja-build pkg-config curl git unzip rsync util-linux \
             ffmpeg libavcodec-dev libavformat-dev libavutil-dev \
             libavfilter-dev libswscale-dev libswresample-dev \
             libvulkan-dev glslc mesa-vulkan-drivers \
@@ -32,6 +35,16 @@ jobs:
             libfribidi-dev libicu-dev libglu1-mesa-dev \
             libcairo2-dev libpng-dev libexif-dev zlib1g-dev \
             fonts-noto-core fonts-dejavu-core fonts-liberation
+
+      - name: Configure C23-capable Clang
+        run: |
+          clang-20 --version
+          printf '#embed "probe.bin"\n' > /tmp/embed-probe.c
+          printf '\\001' > /tmp/probe.bin
+          clang-20 -std=c2x -E -I/tmp /tmp/embed-probe.c >/dev/null
+          echo "CC=clang-20" >> "$GITHUB_ENV"
+          echo "CXX=clang++-20" >> "$GITHUB_ENV"
+          echo "CLANG=clang-20" >> "$GITHUB_ENV"
 
       - name: Install pinned wgpu-native
         run: |
