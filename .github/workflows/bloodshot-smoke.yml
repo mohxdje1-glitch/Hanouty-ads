@@ -6,7 +6,8 @@ on:
     branches:
       - campaign/hanouty-hero-film
     paths:
-      - ".github/workflows/bloodshot-smoke.yml"\n      - "films/hero-brand-film/*.blood"
+      - ".github/workflows/bloodshot-smoke.yml"
+      - "films/hero-brand-film/*.blood"
 
 permissions:
   contents: read
