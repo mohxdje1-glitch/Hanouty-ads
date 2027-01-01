@@ -104,8 +104,7 @@ jobs:
 
       - name: Install HANOUTY hook into Bloodshot film examples
         run: |
-          mkdir -p bloodshot/src/examples/hanouty_hook
-          cp films/hero-brand-film/hanouty_hook.blood bloodshot/src/examples/hanouty_hook/hanouty_hook.blood
+          cp films/hero-brand-film/hanouty_hook.blood bloodshot/src/examples/flagship/hanouty_hook.blood
 
       - name: Render HANOUTY silent vertical hook
         working-directory: bloodshot
