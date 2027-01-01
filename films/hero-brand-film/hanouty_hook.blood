@@ -1,119 +1,155 @@
-/// HANOUTY hero film opening: a silent, vertical cinematic hook built from light, paper and a shop counter.
+/// HANOUTY 30-second Arabic-first kinetic typography brand film.
 namespace bloodshot.hanouty_hook
-
-priv const BG: ui.Color = ui.Color.srgb(4u8, 8u8, 7u8, 1.0)
-priv const GREEN: ui.Color = ui.Color.srgb(0u8, 190u8, 150u8, 1.0)
-priv const GREEN_DIM: ui.Color = ui.Color.srgb(0u8, 65u8, 54u8, 1.0)
-priv const PAPER: ui.Color = ui.Color.srgb(235u8, 239u8, 229u8, 1.0)
-priv const SHADOW: ui.Color = ui.Color.srgb(13u8, 20u8, 18u8, 1.0)
-
+priv const BG: ui.Color = ui.Color.srgb(3u8, 8u8, 7u8, 1.0)
+priv const GREEN: ui.Color = ui.Color.srgb(0u8, 220u8, 170u8, 1.0)
+priv const MINT: ui.Color = ui.Color.srgb(181u8, 232u8, 83u8, 1.0)
+priv const DEEP: ui.Color = ui.Color.srgb(5u8, 42u8, 34u8, 1.0)
+priv const WHITE: ui.Color = ui.Color.srgb(246u8, 250u8, 246u8, 1.0)
+priv const MUTED: ui.Color = ui.Color.srgb(111u8, 145u8, 133u8, 1.0)
+priv const PANEL: ui.Color = ui.Color.srgb(12u8, 25u8, 22u8, 1.0)
 priv fn panel(mut v: ui.View<bloodshot.PreviewMsg>, key: str, rect: ui.Rect, radius: f32, fill: ui.Color) {
-    let _ = bloodshot.draw_panel_spec(mut v, key, rect, bloodshot.PanelSpec { radius, fill })
+ let _ = bloodshot.draw_panel_spec(mut v, key, rect, bloodshot.PanelSpec { radius, fill })
 }
-
+priv fn txt(mut v: ui.View<bloodshot.PreviewMsg>, mut stage: bloodshot.Stage, key: str, value: str, x: f32, y: f32, size: f32, ink: ui.Color) {
+ bloodshot.draw_text_spec(mut v, mut stage, key, value, bloodshot.TextSpec { x, y, size_pt: size, face: ui.FACE_MEDIUM, ink })
+}
 @derive(Copy)
 pub struct Hook {}
-
 impl bloodshot.Painter for Hook {
-    fn draw(h: Hook, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
-        let t = sample.t_ns
-        let reveal = bloodshot.ramp(t, bloodshot.ms(250), bloodshot.ms(5200))
-        let sweep = bloodshot.ramp(t, bloodshot.ms(450), bloodshot.ms(6500))
-        let pulse = bloodshot.flash(t, bloodshot.ms(300), bloodshot.ms(7200))
-        let root_st = v.style(ui.Style { bg: .Some(BG) })
-        v.stack("root", ui.Box { style: root_st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
-            stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.apple_dark())
-
-            // Deep, restrained emerald atmosphere.
-            panel(mut v, "ambient_core", ui.Rect.new(250.0, 420.0, 580.0, 980.0), 290.0,
-                bloodshot.mix_color(BG, GREEN_DIM, reveal * 0.65))
-            panel(mut v, "ambient_glow", ui.Rect.new(370.0, 620.0, 340.0, 720.0), 170.0,
-                bloodshot.mix_color(BG, GREEN_DIM, pulse * 0.45))
-
-            // A premium receipt roll, suspended in the darkness.
-            let paper_y = 500.0 + (1.0 - reveal) * 210.0
-            panel(mut v, "receipt_shadow", ui.Rect.new(190.0, paper_y + 20.0, 700.0, 850.0), 28.0, SHADOW)
-            panel(mut v, "receipt", ui.Rect.new(180.0, paper_y, 700.0, 850.0), 24.0,
-                bloodshot.mix_color(BG, PAPER, reveal * 0.96))
-            panel(mut v, "receipt_rule_1", ui.Rect.new(250.0, paper_y + 170.0, 580.0, 3.0), 1.5,
-                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
-            panel(mut v, "receipt_rule_2", ui.Rect.new(250.0, paper_y + 250.0, 420.0, 3.0), 1.5,
-                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
-            panel(mut v, "receipt_rule_3", ui.Rect.new(250.0, paper_y + 330.0, 500.0, 3.0), 1.5,
-                bloodshot.mix_color(PAPER, GREEN_DIM, reveal))
-
-            // Emerald scanner line travels across the receipt; no readable figures or fake UI.
-            let scan_y = paper_y + 120.0 + sweep * 590.0
-            panel(mut v, "scan_halo", ui.Rect.new(205.0, scan_y - 13.0, 650.0, 26.0), 13.0,
-                bloodshot.mix_color(BG, GREEN_DIM, pulse * 0.9))
-            panel(mut v, "scan_line", ui.Rect.new(205.0, scan_y - 2.0, 650.0, 4.0), 2.0,
-                bloodshot.mix_color(GREEN_DIM, GREEN, sweep))
-
-            // Phone reveal and clean illustrative POS interface.
-let phone_in = bloodshot.ramp(t, bloodshot.ms(6500), bloodshot.ms(2200))
-let phone_out = 1.0 - bloodshot.ramp(t, bloodshot.ms(27000), bloodshot.ms(1800))
-let phone_alpha = phone_in * phone_out
-panel(mut v, "phone_body", ui.Rect.new(225.0, 340.0, 630.0, 1240.0), 70.0, bloodshot.mix_color(BG, PAPER, phone_alpha * 0.96))
-panel(mut v, "phone_screen", ui.Rect.new(252.0, 390.0, 576.0, 1130.0), 48.0, bloodshot.mix_color(BG, SHADOW, phone_alpha))
-panel(mut v, "phone_top", ui.Rect.new(445.0, 415.0, 190.0, 10.0), 5.0, bloodshot.mix_color(BG, GREEN_DIM, phone_alpha))
-let products_in = bloodshot.ramp(t, bloodshot.ms(9000), bloodshot.ms(1500)) * phone_alpha
-for i in 0..3 {
- let x = 292.0 + i.to_f32() * 168.0
- panel(mut v, "tile_$i", ui.Rect.new(x, 610.0, 142.0, 190.0), 18.0, bloodshot.mix_color(SHADOW, GREEN_DIM, products_in))
- panel(mut v, "tile_image_$i", ui.Rect.new(x + 28.0, 635.0, 86.0, 82.0), 16.0, bloodshot.mix_color(SHADOW, GREEN, products_in * 0.65))
- panel(mut v, "tile_text_$i", ui.Rect.new(x + 18.0, 742.0, 106.0, 7.0), 3.0, bloodshot.mix_color(SHADOW, PAPER, products_in * 0.75))
+ fn draw(h: Hook, sample: bloodshot.Sample, mut stage: bloodshot.Stage, mut v: ui.View<bloodshot.PreviewMsg>) {
+  let t = sample.t_ns
+  let a = bloodshot.ramp(t, bloodshot.ms(0), bloodshot.ms(700))
+  let b = bloodshot.ramp(t, bloodshot.ms(3000), bloodshot.ms(900))
+  let c = bloodshot.ramp(t, bloodshot.ms(8000), bloodshot.ms(900))
+  let d = bloodshot.ramp(t, bloodshot.ms(13000), bloodshot.ms(900))
+  let e = bloodshot.ramp(t, bloodshot.ms(18000), bloodshot.ms(900))
+  let f = bloodshot.ramp(t, bloodshot.ms(22000), bloodshot.ms(900))
+  let z = bloodshot.ramp(t, bloodshot.ms(26000), bloodshot.ms(1000))
+  let drift = bloodshot.ramp(t, bloodshot.ms(0), bloodshot.ms(30000))
+  let root_st = v.style(ui.Style { bg: .Some(BG) })
+  v.stack("root", ui.Box { style: root_st, w: ui.Sizing.Fill, h: ui.Sizing.Fill }) { mut v =>
+   stage.set_cinema_grade(bloodshot.gpu.CinemaGrade.apple_dark())
+   panel(mut v,"ambient",ui.Rect.new(80.0+drift*180.0,170.0,900.0,900.0),450.0,bloodshot.mix_color(BG,DEEP,0.8))
+   panel(mut v,"ambient2",ui.Rect.new(0.0,1120.0-drift*200.0,1080.0,650.0),280.0,bloodshot.mix_color(BG,DEEP,0.55))
+   panel(mut v,"topline",ui.Rect.new(70.0,120.0,940.0,3.0),1.5,bloodshot.mix_color(BG,GREEN,0.6))
+   // Hook: paper-like noise bars collapse under the headline.
+   let chaos = 1.0-bloodshot.ramp(t,bloodshot.ms(1700),bloodshot.ms(1000))
+   for i in 0..7 {
+    panel(mut v,"chaos_"+i.to_str(),ui.Rect.new(80.0+i.to_f32()*20.0,440.0+i.to_f32()*88.0,260.0+i.to_f32()*70.0,5.0),2.5,bloodshot.mix_color(BG,MUTED,chaos*0.7))
+   }
+   txt(mut v,mut stage,"hook1","يا مول الحانوت…",88.0,510.0,43.0,bloodshot.mix_color(BG,MINT,a))
+   txt(mut v,mut stage,"hook2","مازال تحسب",82.0,700.0,94.0,bloodshot.mix_color(BG,WHITE,a))
+   txt(mut v,mut stage,"hook3","كلش بالورقة؟",82.0,825.0,91.0,bloodshot.mix_color(BG,GREEN,a))
+   panel(mut v,"slash",ui.Rect.new(82.0,890.0,720.0,8.0),4.0,bloodshot.mix_color(BG,MINT,a))
+   // Transformation.
+   panel(mut v,"transform",ui.Rect.new(80.0,1030.0-b*90.0,920.0,390.0),38.0,bloodshot.mix_color(BG,PANEL,b))
+   txt(mut v,mut stage,"t1","خلي الحسابات",130.0,1190.0,65.0,bloodshot.mix_color(BG,WHITE,b))
+   txt(mut v,mut stage,"t2","على حانوتي",130.0,1300.0,83.0,bloodshot.mix_color(BG,MINT,b))
+   panel(mut v,"tline",ui.Rect.new(130.0,1360.0,810.0,5.0),2.0,bloodshot.mix_color(BG,GREEN,b))
+   // Products: a row of premium product tiles.
+   txt(mut v,mut stage,"products_title","منتجاتك… منظمة",85.0,390.0,69.0,bloodshot.mix_color(BG,WHITE,c))
+   for i in 0..5 {
+    let x = 65.0+i.to_f32()*190.0
+    panel(mut v,"tile_"+i.to_str(),ui.Rect.new(x,550.0+(1.0-c)*120.0,160.0,250.0),24.0,bloodshot.mix_color(BG,PANEL,c))
+    panel(mut v,"tile_icon_"+i.to_str(),ui.Rect.new(x+34.0,590.0+(1.0-c)*120.0,92.0,92.0),26.0,bloodshot.mix_color(BG,DEEP,c))
+    panel(mut v,"tile_label_"+i.to_str(),ui.Rect.new(x+23.0,720.0+(1.0-c)*120.0,114.0,7.0),3.0,bloodshot.mix_color(BG,MINT,c))
+   }
+   txt(mut v,mut stage,"products_sub","سجل — ابحث — بيع",115.0,910.0,43.0,bloodshot.mix_color(BG,GREEN,c))
+   // Cart and checkout.
+   txt(mut v,mut stage,"cart_title","البيع أسهل",90.0,430.0,86.0,bloodshot.mix_color(BG,WHITE,d))
+   panel(mut v,"cart_shell",ui.Rect.new(100.0,550.0,880.0,570.0),42.0,bloodshot.mix_color(BG,PANEL,d))
+   for i in 0..4 {
+    let yy=640.0+i.to_f32()*88.0
+    panel(mut v,"cart_row_"+i.to_str(),ui.Rect.new(160.0,yy,760.0,4.0),2.0,bloodshot.mix_color(BG,MUTED,d))
+    panel(mut v,"cart_dot_"+i.to_str(),ui.Rect.new(170.0,yy-22.0,42.0,42.0),21.0,bloodshot.mix_color(BG,GREEN,d))
+    panel(mut v,"cart_price_"+i.to_str(),ui.Rect.new(700.0,yy-13.0,180.0,10.0),5.0,bloodshot.mix_color(BG,MINT,d))
+   }
+   txt(mut v,mut stage,"cart_sub","سلة ومبيعات في ثواني",125.0,1240.0,48.0,bloodshot.mix_color(BG,MINT,d))
+   // Stock dashboard.
+   txt(mut v,mut stage,"stock_title","كل شيء تحت السيطرة",75.0,420.0,68.0,bloodshot.mix_color(BG,WHITE,e))
+   for i in 0..5 {
+    let yy=590.0+i.to_f32()*112.0
+    panel(mut v,"stock_track_"+i.to_str(),ui.Rect.new(120.0,yy,840.0,20.0),10.0,bloodshot.mix_color(BG,PANEL,e))
+    panel(mut v,"stock_fill_"+i.to_str(),ui.Rect.new(120.0,yy,250.0+i.to_f32()*108.0,20.0),10.0,bloodshot.mix_color(BG,GREEN,e))
+   }
+   txt(mut v,mut stage,"stock_sub","المخزون والمعاملات… واضحين",88.0,1270.0,42.0,bloodshot.mix_color(BG,MINT,e))
+   // H monogram reveal.
+   panel(mut v,"H_left",ui.Rect.new(300.0,450.0,74.0,500.0),18.0,bloodshot.mix_color(BG,GREEN,f))
+   panel(mut v,"H_right",ui.Rect.new(700.0,450.0,74.0,500.0),18.0,bloodshot.mix_color(BG,MINT,f))
+   panel(mut v,"H_cross",ui.Rect.new(360.0,650.0,350.0,72.0),18.0,bloodshot.mix_color(BG,WHITE,f))
+   txt(mut v,mut stage,"brand","HANOUTY",170.0,1120.0,106.0,bloodshot.mix_color(BG,WHITE,f))
+   txt(mut v,mut stage,"slogan","محلك. بين يديك",245.0,1230.0,54.0,bloodshot.mix_color(BG,MINT,f))
+   // CTA.
+   panel(mut v,"cta_card",ui.Rect.new(70.0,390.0,940.0,980.0),48.0,bloodshot.mix_color(BG,PANEL,z))
+   txt(mut v,mut stage,"cta1","طوّر تجارتك",150.0,570.0,88.0,bloodshot.mix_color(BG,WHITE,z))
+   txt(mut v,mut stage,"cta2","مع حانوتي",210.0,690.0,84.0,bloodshot.mix_color(BG,MINT,z))
+   panel(mut v,"wa_button",ui.Rect.new(145.0,830.0,790.0,150.0),75.0,bloodshot.mix_color(BG,GREEN,z))
+   txt(mut v,mut stage,"wa_label","اطلبه الآن عبر واتساب",205.0,920.0,43.0,bloodshot.mix_color(BG,BG,z))
+   txt(mut v,mut stage,"wa_number","0656531795",260.0,1100.0,72.0,bloodshot.mix_color(BG,WHITE,z))
+   txt(mut v,mut stage,"final_brand","HANOUTY",290.0,1250.0,67.0,bloodshot.mix_color(BG,MINT,z))
+   txt(mut v,mut stage,"final_slogan","محلك. بين يديك",320.0,1330.0,36.0,bloodshot.mix_color(BG,WHITE,z))
+   panel(mut v,"footer",ui.Rect.new(110.0,1510.0,860.0,4.0),2.0,bloodshot.mix_color(BG,GREEN,z))
+  }
+ }
 }
-let cart_in = bloodshot.ramp(t, bloodshot.ms(14000), bloodshot.ms(1600)) * phone_alpha
-panel(mut v, "cart_card", ui.Rect.new(292.0, 865.0, 496.0, 250.0), 24.0, bloodshot.mix_color(SHADOW, GREEN_DIM, cart_in))
-for i in 0..3 {
- let yy = 915.0 + i.to_f32() * 54.0
- panel(mut v, "cart_row_$i", ui.Rect.new(326.0, yy, 420.0, 5.0), 2.5, bloodshot.mix_color(SHADOW, PAPER, cart_in * 0.78))
+priv fn build_scene(path: str) -> bloodshot.Scene<Hook> needs { std.sys.Fs, bloodshot.TextHost } fails { bloodshot.Error } {
+ let seq=bloodshot.Seq.new()
+ let _=seq.beat("Kinetic hook")
+ seq.seek(bloodshot.ms(3000))
+ let _=seq.beat("Transformation")
+ seq.seek(bloodshot.ms(8000))
+ let _=seq.beat("Products")
+ seq.seek(bloodshot.ms(13000))
+ let _=seq.beat("Checkout")
+ seq.seek(bloodshot.ms(18000))
+ let _=seq.beat("Inventory")
+ seq.seek(bloodshot.ms(22000))
+ let _=seq.beat("Brand reveal")
+ seq.seek(bloodshot.ms(26000))
+ let _=seq.beat("WhatsApp CTA")
+ seq.seek(bloodshot.ms(30000))
+ let _=seq.beat("End")
+ let g=bloodshot.BeatGrid.new(120.0)
+ let track=audio.sfx.Track.new(bloodshot.ms(30000),48000u32)
+ track.add_anticipation_riser(g.beat_s(4),0.8,-22.0)
+ track.add_harmonic_tick(g.beat_s(6),440.0,-0.2,-12.0)
+ track.add_harmonic_tick(g.beat_s(12),554.0,0.2,-12.0)
+ track.add_anticipation_riser(g.beat_s(20),0.7,-21.0)
+ track.add_harmonic_tick(g.beat_s(24),660.0,0.0,-10.0)
+ track.add_anticipation_riser(g.beat_s(28),0.9,-19.0)
+ track.add_harmonic_tick(g.beat_s(30),880.0,0.0,-9.0)
+ bloodshot.write_wav_i16(path,track.master_clean(-20.0,-2.0))?
+ bloodshot.Scene<Hook> {
+  title:"HANOUTY — Your shop. Under your hand"
+  duration_ns:bloodshot.ms(30000)
+  tl:seq.compile_timeline()?
+  spec:bloodshot.CanvasSpec { shutter_samples:bloodshot.SubSamples(8u8),width_px:bloodshot.EvenPx(1080u32),height_px:bloodshot.EvenPx(1920u32),scale:bloodshot.BackingScale.OneX,..bloodshot.CanvasSpec.hd1080p60() }
+  rig:Hook {}
+  auto_glide:false
+  audio:[bloodshot.AudioClip.single(path)]
+ }
 }
-panel(mut v, "checkout_button", ui.Rect.new(326.0, 1170.0, 420.0, 78.0), 22.0, bloodshot.mix_color(SHADOW, GREEN, cart_in))
-let stock_in = bloodshot.ramp(t, bloodshot.ms(19000), bloodshot.ms(1800)) * phone_alpha
-for i in 0..4 {
- let yy = 1290.0 + i.to_f32() * 42.0
- panel(mut v, "stock_track_$i", ui.Rect.new(326.0, yy, 420.0, 9.0), 4.0, bloodshot.mix_color(SHADOW, GREEN_DIM, stock_in))
- panel(mut v, "stock_fill_$i", ui.Rect.new(326.0, yy, 90.0 + i.to_f32() * 66.0, 9.0), 4.0, bloodshot.mix_color(SHADOW, GREEN, stock_in))
+pub fn run(args: Vec<str>) -> u8 needs {
+ std.sys.Fs,std.sys.Process,std.sys.Env,std.sys.Stdio,std.sys.Clock,ui.WindowHost,bloodshot.Host,bloodshot.TextHost
+} {
+ let params=try { bloodshot.FilmParams.parse(args)? } catch { u => return cli.report(u) }
+ try {
+  params.apply_cli_overrides()?
+  match params.finish()? {
+   .Some(opts) => {
+    let tmp=std.sys.Env.var("TMPDIR") ?? "/tmp"
+    let wav=std.path.join(tmp,"bloodshot-hanouty-film.wav")
+    defer { std.sys.Fs.remove(wav) ?? () }
+    bloodshot.run_scene_cli(build_scene(wav)?,opts)
+   }
+   .None => 0u8
+  }
+ } catch { e => { std.sys.Stdio.eprintln("HANOUTY Film: ${e.detail}"); 1u8 } }
 }
-let finale = bloodshot.ramp(t, bloodshot.ms(25500), bloodshot.ms(2500))
-panel(mut v, "finale_glow", ui.Rect.new(150.0, 600.0, 780.0, 700.0), 350.0, bloodshot.mix_color(BG, GREEN_DIM, finale * 0.7))
-panel(mut v, "finale_mark", ui.Rect.new(350.0, 890.0, 380.0, 18.0), 9.0, bloodshot.mix_color(BG, GREEN, finale))
-
-// Shop counter enters as a grounded silhouette.
-            panel(mut v, "counter_edge", ui.Rect.new(0.0, 1460.0, 1080.0, 8.0), 4.0, GREEN_DIM)
-            panel(mut v, "counter", ui.Rect.new(0.0, 1468.0, 1080.0, 452.0), 0.0, SHADOW)
-            panel(mut v, "counter_glint", ui.Rect.new(0.0, 1460.0, 1080.0, 2.0), 1.0,
-                bloodshot.mix_color(GREEN_DIM, GREEN, pulse * 0.75))
-        }
-    }
-}
-
-pub fn hanouty_hook_scene() -> bloodshot.Scene<Hook> fails { bloodshot.Error } {
-    let seq = bloodshot.Seq.new()
-    let _ = seq.beat("Receipt reveal")
-    seq.seek(bloodshot.ms(30000))
-    let _ = seq.beat("Hold")
-    bloodshot.Scene<Hook> {
-        title: "HANOUTY — Brand Film"
-        duration_ns: bloodshot.ms(30000)
-        tl: seq.compile_timeline()?
-        spec: bloodshot.CanvasSpec {
-            width_px: bloodshot.EvenPx(1080u32)
-            height_px: bloodshot.EvenPx(1920u32)
-            scale: bloodshot.BackingScale.OneX
-            ..bloodshot.CanvasSpec.hd1080p60()
-        }
-        rig: Hook {}
-        auto_glide: false
-        audio: []
-    }
-}
-
 pub fn main() -> u8 {
-    provide { bloodshot.FilmHost } {
-        try { bloodshot.run_cli(hanouty_hook_scene()?) } catch {
-            e => { std.sys.Stdio.eprintln("HANOUTY Hook: ${e.detail}"); 1u8 }
-        }
-    }
+ provide { bloodshot.FilmHost } {
+  try { bloodshot.run_cli(build_scene("target/hanouty-film.wav")?) } catch {
+   e => { std.sys.Stdio.eprintln("HANOUTY Film: ${e.detail}"); 1u8 }
+  }
+ }
 }
