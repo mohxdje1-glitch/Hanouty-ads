@@ -39,7 +39,7 @@ impl bloodshot.Painter for Hook {
    }
    txt(mut v,mut stage,"hook1","يا مول الحانوت…",88.0,510.0,43.0,MINT)
    txt(mut v,mut stage,"hook2","مازال تحسب",82.0,700.0,94.0,WHITE)
-   txt(mut v,mut stage,"hook3","كلش بالورقة؟",82.0,825.0,91.0,GREEN)
+   txt(mut v,mut stage,"hook3","كلش بالورقة؟",82.0,825.0,91.0,MINT)
    panel(mut v,"slash",ui.Rect.new(82.0,890.0,720.0,8.0),4.0,bloodshot.mix_color(BG,MINT,a))
    // Transformation.
    panel(mut v,"transform",ui.Rect.new(80.0,1030.0-b*90.0,920.0,390.0),38.0,bloodshot.mix_color(BG,PANEL,b))
